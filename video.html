@@ -168,6 +168,20 @@ if ((Date.now() >= BF.apre && Date.now() < BF.chiude) || q.get('bf') === '1') {
   document.querySelectorAll('[data-compra]').forEach(function (b) { b.textContent = b.textContent.replace('37 €', '27 €'); });
 }
 document.querySelectorAll('[data-compra]').forEach(function (a) { a.href = PACCHETTO; });
+// Recupero del pagamento lasciato (01/12/2026): chi arriva dal link delle email (?id=codice iscritto)
+// porta il codice nel link Stripe (client_reference_id), cosi' il Segnapunti sa chi non ha completato.
+// Il codice resta solo nel browser: tolto subito dall'indirizzo della pagina.
+(function () {
+  var id = q.get('id') || '';
+  var ok = function (x) { return /^L-\d{6}-\d{6}-\d{3}$/.test(x); };
+  try {
+    if (ok(id)) sessionStorage.setItem('cg-id', id);
+    id = sessionStorage.getItem('cg-id') || '';
+  } catch (e) { if (!ok(id)) id = ''; }
+  if (q.has('id')) { q.delete('id'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); }
+  if (!ok(id)) return;
+  document.querySelectorAll('[data-compra]').forEach(function (a) { a.href = PACCHETTO + '?client_reference_id=' + id; });
+})();
 var dopo = document.getElementById('dopo');
 function sblocca() { dopo.classList.add('visibile'); }
 
