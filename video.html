@@ -18,6 +18,17 @@ details[open] summary::after{content:"–"}
 details p{margin:12px 0 0}
 .fiducia{font-size:15px;color:var(--testo);margin:10px auto 0;max-width:420px}
 .fiducia::before{content:"✓ ";color:var(--giallo);font-weight:900}
+/* Lettore continuo del VSL (01/12/2026) */
+.schermo video.vsl{position:absolute;inset:0;object-fit:contain;background:#000}
+.schermo video.vsl.dietro{visibility:hidden}
+.comandi{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(transparent,rgba(5,10,48,.85));z-index:2}
+.comandi[hidden]{display:none}
+.comandi .tasto{background:none;border:0;color:#fff;font-size:18px;cursor:pointer;padding:4px 6px;line-height:1}
+.comandi .barra{flex:1;height:8px;background:rgba(255,255,255,.3);border-radius:4px;cursor:pointer;position:relative}
+.comandi .pieno{height:100%;width:0;background:var(--giallo);border-radius:4px}
+.comandi .tempo{color:#fff;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.schermo:fullscreen{border:0;border-radius:0}
+.audio{z-index:3}
 </style>
 </head>
 <body>
@@ -189,33 +200,99 @@ var schermo = document.getElementById('schermo');
 if (!parti.length) {
   sblocca();
 } else if (parti.every(function (p) { return /\.mp4(\?|$)/i.test(p); })) {
-  schermo.innerHTML = '<video id="vsl" playsinline autoplay muted preload="auto" src="' + parti[0] + '"></video>' +
+  // Lettore continuo (01/12/2026): due lettori sovrapposti, il pezzo successivo e' gia' caricato
+  // in quello nascosto e prende il posto del primo nello stesso istante. Barra e tempo unici
+  // su tutto il video: chi guarda vede un solo video, senza stacchi tra le parti.
+  schermo.innerHTML = '<video class="vsl" playsinline muted preload="auto"></video>' +
+    '<video class="vsl dietro" playsinline muted preload="auto"></video>' +
+    '<div class="comandi" id="comandi" hidden><button type="button" class="tasto" id="tasto" aria-label="Pausa">❚❚</button>' +
+    '<div class="barra" id="barra"><div class="pieno" id="pieno"></div></div>' +
+    '<span class="tempo" id="tempo">0:00</span>' +
+    '<button type="button" class="tasto" id="intero" aria-label="Schermo intero">⛶</button></div>' +
     '<button class="audio" id="audio" type="button"><span>▶ Clicca per guardare con l’audio</span></button>';
-  var v = document.getElementById('vsl');
-  var visti = 0, ultimo = null, n = 0, pronta = null;
-  function parte(i, daCapo) {
-    n = i; ultimo = null; v.src = parti[i];
-    if (daCapo) v.currentTime = 0;
-    v.play();
+  var lett = schermo.querySelectorAll('video.vsl'), cur = 0, n = 0;
+  var visti = 0, ultimo = null, conAudio = false;
+  var durate = parti.map(function () { return 0; });
+  parti.forEach(function (p, i) {   // durate vere delle parti, per la barra unica
+    var m = document.createElement('video'); m.preload = 'metadata'; m.muted = true;
+    m.onloadedmetadata = function () { durate[i] = m.duration || 0; m.removeAttribute('src'); m.load(); };
+    m.src = p;
+  });
+  function totale() { return durate.reduce(function (a, b) { return a + b; }, 0); }
+  function prima(i) { var s = 0; for (var k = 0; k < i; k++) s += durate[k]; return s; }
+  function mmss(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function carica(el, i, t) {
+    el.pause(); el.src = parti[i]; el.load();
+    if (t) el.addEventListener('loadedmetadata', function f() { el.removeEventListener('loadedmetadata', f); el.currentTime = t; });
   }
+  function prepara() { if (n + 1 < parti.length) carica(lett[1 - cur], n + 1); }
+  carica(lett[0], 0); prepara();
+  lett[0].play().catch(function () {});   // anteprima muta all'arrivo (niente autoplay: il lettore che torna dietro non deve ripartire)
+
+  function passa() {   // fine di una parte: scambio immediato col lettore gia' pronto
+    if (n + 1 >= parti.length) { sblocca(); aggiorna(); return; }
+    var vecchio = lett[cur], nuovo = lett[1 - cur];
+    nuovo.muted = vecchio.muted;
+    nuovo.play();
+    nuovo.classList.remove('dietro'); vecchio.classList.add('dietro');
+    vecchio.pause();
+    cur = 1 - cur; n++; ultimo = null;
+    prepara();
+  }
+  function vai(sec) {   // salto dalla barra su tutto il video
+    var i = 0; while (i < parti.length - 1 && sec >= prima(i + 1)) i++;
+    var el = lett[cur], dentro = sec - prima(i);
+    if (i === n) { el.currentTime = dentro; } else { n = i; carica(el, i, dentro); el.play(); prepara(); }
+    ultimo = null;
+  }
+  function aggiorna() {
+    var v = lett[cur], t = totale(), ora = prima(n) + (v.currentTime || 0);
+    document.getElementById('pieno').style.width = (t ? Math.min(100, ora / t * 100) : 0) + '%';
+    document.getElementById('tempo').textContent = mmss(ora) + (t ? ' / ' + mmss(t) : '');
+    var tasto = document.getElementById('tasto');
+    tasto.textContent = v.paused ? '▶' : '❚❚'; tasto.setAttribute('aria-label', v.paused ? 'Riproduci' : 'Pausa');
+  }
+  for (var k = 0; k < lett.length; k++) (function (el) {
+    el.addEventListener('ended', function () { if (el === lett[cur]) passa(); });
+    el.addEventListener('play', function () { if (el === lett[cur]) aggiorna(); });
+    el.addEventListener('pause', function () { if (el === lett[cur]) aggiorna(); });
+    el.addEventListener('click', function () { if (conAudio) document.getElementById('tasto').click(); });
+    el.addEventListener('timeupdate', function () {
+      if (el !== lett[cur]) return;
+      if (!el.muted && !el.paused && ultimo !== null) {
+        var d = el.currentTime - ultimo;
+        if (d > 0 && d < 2) visti += d;   // solo visione vera, non salti in avanti
+      }
+      ultimo = el.currentTime;
+      if (visti >= SOGLIA) sblocca();
+      if (conAudio) aggiorna();
+    });
+  })(lett[k]);
+
   document.getElementById('audio').addEventListener('click', function () {
-    v.muted = false; v.controls = true; visti = 0; parte(0, true); this.remove();
+    conAudio = true; visti = 0;
+    // sblocca l'audio su entrambi i lettori con lo stesso tocco (iPhone lo chiede lettore per lettore)
+    var altro = lett[1 - cur];
+    altro.muted = false; var pr = altro.play(); if (pr && pr.then) pr.then(function () { altro.pause(); altro.currentTime = 0; }, function () {});
+    var el = lett[cur]; el.muted = false;
+    if (n === 0) { el.currentTime = 0; el.play(); } else { n = 0; carica(el, 0); el.play(); prepara(); }
+    document.getElementById('comandi').hidden = false;
+    this.remove(); aggiorna();
   });
-  v.addEventListener('timeupdate', function () {
-    if (!v.muted && !v.paused && ultimo !== null) {
-      var d = v.currentTime - ultimo;
-      if (d > 0 && d < 2) visti += d;   // solo visione vera, non salti in avanti
-    }
-    ultimo = v.currentTime;
-    // scarica in anticipo la parte successiva, cosi' il passaggio non si ferma
-    if (n + 1 < parti.length && pronta !== n + 1 && v.duration - v.currentTime < 20) {
-      pronta = n + 1;
-      var pre = document.createElement('video'); pre.preload = 'auto'; pre.muted = true; pre.src = parti[n + 1];
-    }
-    if (visti >= SOGLIA) sblocca();
+  document.getElementById('tasto').addEventListener('click', function () {
+    var v = lett[cur]; if (v.paused) v.play(); else v.pause();
   });
-  v.addEventListener('ended', function () {
-    if (n + 1 < parti.length) parte(n + 1); else sblocca();
+  var barra = document.getElementById('barra');
+  function daBarra(e) {
+    var r = barra.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    vai(Math.max(0, Math.min(1, x / r.width)) * totale()); aggiorna();
+  }
+  barra.addEventListener('click', daBarra);
+  var intero = document.getElementById('intero');
+  if (!schermo.requestFullscreen && !schermo.webkitRequestFullscreen) intero.hidden = true;
+  intero.addEventListener('click', function () {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (schermo.requestFullscreen || schermo.webkitRequestFullscreen).call(schermo);
   });
 } else {
   schermo.innerHTML = '<iframe src="' + parti[0] + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video di Coach Giovy"></iframe>';
