@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recedere dal contratto – Coach Giovy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="funnel.css?v=20261110b">
+<style>.modulo{margin:20px auto}.riepilogo{background:#eef0fb;border-radius:10px;padding:12px 14px;margin:14px 0}.riepilogo p{margin:0 0 4px}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand"><img src="img/logo.png" alt="">Coach Giovy</span></div></header>
+<main><section><div class="wrap stretto">
+  <h1>Recedere <span class="giallo">dal contratto qui</span></h1>
+  <p>Hai 14 giorni dall’acquisto per cambiare idea, senza spiegare il motivo. Compila i dati e conferma: ricevi subito un’email con la data e l’ora della tua richiesta.</p>
+  <form class="modulo" id="f">
+    <div id="passo1">
+      <label for="nome">Nome e cognome</label><input type="text" id="nome" maxlength="80" required autocomplete="name">
+      <label for="email">Email usata per pagare</label><input type="email" id="email" maxlength="120" required autocomplete="email">
+      <p class="aiuto">La conferma arriva a questo indirizzo.</p>
+      <label for="contratto">Cosa hai acquistato</label><input type="text" id="contratto" maxlength="120" required value="4 settimane con il coach">
+      <label for="data">Data dell’acquisto (se la ricordi)</label><input type="text" id="data" maxlength="20" placeholder="per esempio 10/12/2026">
+      <input class="trappola" type="text" id="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Continua</button>
+    </div>
+    <div id="passo2" hidden>
+      <h2>Controlla e conferma</h2>
+      <div class="riepilogo" id="riepilogo"></div>
+      <p>Con «Conferma recesso» dichiari di recedere da questo contratto.</p>
+      <button class="btn" type="button" id="conferma">Conferma recesso</button>
+      <p class="aiuto"><a href="#" id="indietro">Correggi i dati</a></p>
+    </div>
+    <div id="fatto" hidden><h2>Recesso inviato</h2><p id="esito"></p></div>
+    <div class="errore" id="errore" role="alert"></div>
+  </form>
+  <p class="nota">Puoi recedere anche scrivendo a <a href="mailto:coachgiovy841@gmail.com">coachgiovy841@gmail.com</a>. Le regole complete sono nelle <a href="termini.html#quattro-settimane">condizioni di vendita</a>.</p>
+</div></section></main>
+<script>
+var APP_WEB = 'https://script.google.com/macros/s/AKfycbwlHvx2YS1gs6gMp8uABJ0IOyPddcCSTr8Yf8B0y3kzy8Sx8E0BjAoMCmCX_fZ6MduxsQ/exec';
+function el(i) { return document.getElementById(i); }
+function mostra(i) { ['passo1', 'passo2', 'fatto'].forEach(function (x) { el(x).hidden = x !== i; }); el('errore').textContent = ''; }
+function dati() { return {tipo: 'recesso', nome: el('nome').value.trim(), email: el('email').value.trim(),
+  contratto: el('contratto').value.trim(), data: el('data').value.trim(), sito: el('sito').value}; }
+el('f').addEventListener('submit', function (e) {
+  e.preventDefault(); var d = dati(); el('riepilogo').textContent = '';
+  [['Nome', d.nome], ['Email', d.email], ['Acquisto', d.contratto], ['Data', d.data || 'non indicata']].forEach(function (v) {
+    var p = document.createElement('p'); p.textContent = v[0] + ': ' + v[1]; el('riepilogo').appendChild(p); });
+  mostra('passo2');
+});
+el('indietro').addEventListener('click', function (e) { e.preventDefault(); mostra('passo1'); });
+el('conferma').addEventListener('click', function () {
+  var b = this, d = dati(); b.disabled = true;
+  fetch(APP_WEB, {method: 'POST', body: JSON.stringify(d)}).then(function (r) { return r.json(); })
+    .then(function (r) { if (!r.ok) throw 0;
+      el('esito').textContent = 'Ti ho mandato la ricevuta a ' + d.email + '. Se non la trovi, guarda in Spam.'; mostra('fatto'); })
+    .catch(function () { b.disabled = false; el('errore').textContent = 'Invio non riuscito. Riprova, oppure scrivi a coachgiovy841@gmail.com: vale lo stesso.'; });
+});
+</script>
+</body>
+</html>
