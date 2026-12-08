@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!-- LeaderAI · salchiarenza.ai -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il diario del tennista in 2 minuti · Coach Giovy</title>
+<meta name="description" content="Un diario di tennis da una pagina al giorno per tennisti adulti che si distraggono facilmente. Caratteri grandi, niente date, allenamenti e partite, 12 carte e un tracker per Fogli Google.">
+<style>
+:root{--navy:#050A30;--navy2:#0d1650;--yellow:#FFFF00;--soft:#FFFFB3;--white:#fff;--red:#ff4d4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:64px 0}
+.light{background:#fff;color:var(--navy)}
+.soft{background:var(--navy2)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 18px;font-weight:900;letter-spacing:-.5px}
+h1 span,h2 span{color:var(--yellow)}
+.light h2 span{background:var(--yellow);color:var(--navy);padding:0 6px}
+h2{font-size:clamp(28px,4.4vw,40px);line-height:1.12;margin:0 0 18px;font-weight:900}
+h3{font-size:22px;margin:0 0 6px}
+.sub{font-size:clamp(18px,2.4vw,22px);opacity:.92;max-width:720px}
+.kicker{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;font-size:14px;letter-spacing:.6px;padding:6px 14px;border-radius:30px;margin-bottom:18px}
+.hero{padding-top:44px;text-align:center}
+.hero .sub{margin:0 auto 22px}
+.hero img{width:100%;max-width:980px;border-radius:18px;margin:10px auto 0;display:block}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;font-size:21px;padding:18px 34px;border-radius:14px;text-decoration:none;box-shadow:0 8px 0 #b8b800;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 4px 0 #b8b800}
+.price{margin:18px 0 6px;font-size:16px}
+.price s{color:var(--red);font-size:22px;font-weight:700;margin-right:10px}
+.price b{font-size:40px;color:var(--yellow);font-weight:900;vertical-align:middle}
+.light .price b{color:var(--navy);background:var(--yellow);padding:0 8px;border-radius:8px}
+.small{font-size:14px;opacity:.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;color:var(--navy);border-radius:16px;padding:22px;border:3px solid var(--navy)}
+.soft .card{border-color:var(--yellow)}
+.card .n{display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--yellow);border:2px solid var(--navy);align-items:center;justify-content:center;font-weight:900;margin-bottom:10px}
+ul.x,ul.v{list-style:none;padding:0;margin:0}
+ul.x li,ul.v li{padding:8px 0 8px 38px;position:relative}
+ul.x li:before{content:"✕";position:absolute;left:4px;top:6px;color:var(--red);font-weight:900;font-size:20px}
+ul.v li:before{content:"✓";position:absolute;left:4px;top:5px;color:var(--navy);background:var(--yellow);border-radius:50%;width:26px;height:26px;text-align:center;font-weight:900;line-height:26px;font-size:16px}
+.soft ul.v li:before{border:2px solid var(--navy)}
+.quote{border-left:6px solid var(--yellow);padding:6px 0 6px 18px;margin:18px 0;font-size:17px}
+.inc{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;background:#fff;color:var(--navy);border-radius:16px;padding:18px;margin:16px 0}
+.inc img{width:100%;border-radius:8px;border:1px solid #ddd}
+.inc .tag{display:inline-block;background:var(--navy);color:var(--yellow);font-weight:800;font-size:13px;padding:3px 10px;border-radius:20px;margin-bottom:6px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.who > div{border-radius:16px;padding:22px}
+.yes{background:var(--yellow);color:var(--navy)}
+.no{background:#fff;color:var(--navy);border:3px solid #ccc}
+.coach{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center}
+.coach img{width:100%;border-radius:18px;border:4px solid var(--yellow)}
+.testim{margin:0;background:#fff;color:var(--navy);border-radius:16px;overflow:hidden}
+.testim video{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;background:#000;max-height:520px}
+.testim figcaption{padding:14px 16px;font-size:15.5px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;margin-top:26px}
+.facts div{background:var(--navy);color:#fff;border-radius:14px;padding:18px}
+.facts b{display:block;font-size:34px;color:var(--yellow);font-weight:900}
+details{background:#fff;color:var(--navy);border-radius:12px;margin:10px 0;padding:0 18px;border:2px solid var(--navy)}
+summary{cursor:pointer;font-weight:800;padding:16px 0;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;font-size:24px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 16px}
+.final{text-align:center}
+.box-offer{background:#fff;color:var(--navy);border-radius:22px;padding:30px;max-width:640px;margin:24px auto 0;border:4px solid var(--yellow)}
+.box-offer ul.v{text-align:left;margin:14px 0}
+footer{padding:30px 0 90px;font-size:14px;opacity:.75;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--navy);border-top:3px solid var(--yellow);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:9}
+.sticky b{color:var(--yellow);font-size:20px}
+.sticky a{background:var(--yellow);color:var(--navy);font-weight:900;text-decoration:none;padding:12px 18px;border-radius:10px;font-size:16px}
+@media (max-width:760px){
+  section{padding:46px 0}
+  .grid2,.grid3,.who,.coach,.facts{grid-template-columns:1fr}
+  .inc{grid-template-columns:1fr}
+  .inc img{max-width:260px;margin:0 auto}
+  .coach img{max-width:240px;margin:0 auto}
+  .btn{width:100%;text-align:center}
+  .sticky{display:flex}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">PER TENNISTI ADULTI · PENSATO ANCHE PER CHI HA L'ADHD</span>
+    <h1>Finalmente un diario di tennis<br><span>che riesci a tenere davvero.</span></h1>
+    <p class="sub">Una pagina al giorno. Due minuti. Caratteri grandi, nessuna data da rincorrere. Fatto da un allenatore per tennisti adulti che vogliono migliorare e si distraggono facilmente.</p>
+    <a class="btn" href="#buy">Voglio il pacchetto completo</a>
+    <p class="price"><s>23,97 €</s><b>19,99 €</b></p>
+    <p class="small">Download immediato · Lo stampi o lo compili sul telefono · A4 e Letter · Garanzia soddisfatto o rimborsato di 14 giorni</p>
+    <img src="../img/journal-it-mockup.jpg" alt="Il diario del tennista in 2 minuti: copertina, pagina allenamento, carta Un errore alla volta e tracker partite sul telefono">
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap grid2">
+    <div>
+      <h2>Hai comprato un'agenda.<br><span>L'hai usata per una settimana.</span></h2>
+      <p>Non è colpa tua. Abbiamo letto <b>3.288 recensioni</b> di agende, schede di allenamento e diari sportivi. Le lamentele erano sempre le stesse:</p>
+      <ul class="x">
+        <li><b>Troppa roba.</b> Settanta pagine, dieci tabelle, e non sai da dove iniziare.</li>
+        <li><b>Si legge male.</b> Caratteri piccoli, colori chiari, riquadri troppo stretti per scriverci.</li>
+        <li><b>Non funziona.</b> Link rotti, app da configurare, file che non si aprono.</li>
+        <li><b>Generico.</b> Fatto da qualcuno che non è mai entrato in un campo da tennis.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="quote">Così giochi, perdi con lo stesso avversario e fai lo <b>stesso errore</b> del mese scorso. Nessuno l'ha scritto. Nessuno ci ha lavorato.</p>
+      <p>Alla maggior parte dei tennisti adulti non manca il talento. Manca <b>una cosa chiara su cui lavorare</b>, e un modo semplice per ricordarsela finita la lezione.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Un errore. Una pagina. <span>Due minuti.</span></h2>
+    <p class="sub">Il diario del tennista in 2 minuti trasforma allenamenti e partite in un giro semplice.</p>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card"><span class="n">1</span><h3>Scegli il TUO errore</h3><p>Quello che ti costa più punti. Uno solo, per 8 settimane. Le carte «Un errore alla volta» ti aiutano a sceglierlo e ti danno l'esercizio.</p></div>
+      <div class="card"><span class="n">2</span><h3>Riempi una pagina</h3><p>Dopo l'allenamento o la partita: un obiettivo, un punteggio, una cosa che ha funzionato, una che non ha funzionato. Solo i riquadri gialli. Due minuti.</p></div>
+      <div class="card"><span class="n">3</span><h3>Guardati indietro la domenica</h3><p>Cinque righe a settimana e un segno sul tracker delle 8 settimane. Meno segni in partita vuol dire che la correzione funziona.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap grid2">
+    <div>
+      <h2>Cosa cambia quando <span>lo scrivi</span></h2>
+      <ul class="v">
+        <li>Entri in campo sapendo <b>esattamente su cosa lavorare</b>, non «su tutto».</li>
+        <li>Smetti di ripetere lo <b>stesso errore</b> partita dopo partita, perché lo vedi sulla carta.</li>
+        <li>Vedi la <b>prova che stai migliorando</b>: i tuoi punteggi e i numeri delle partite, settimana dopo settimana.</li>
+        <li>Hai saltato una settimana? <b>Non si rompe niente.</b> Niente date, niente sensi di colpa. Scrivi la data di oggi e vai.</li>
+        <li>Facile da leggere: <b>caratteri grandi, riquadri grandi</b>, va bene anche in bianco e nero.</li>
+        <li>Più calmo sui punti importanti con le <b>carte tra un punto e l'altro</b> nella borsa.</li>
+      </ul>
+    </div>
+    <div><img src="../img/journal-it-p5.jpg" alt="Pagina giorno di partita" style="width:100%;border-radius:12px;border:4px solid var(--yellow)"></div>
+  </div>
+</section>
+
+<section class="light" id="inside">
+  <div class="wrap">
+    <h2>Cosa c'è <span>nel pacchetto</span></h2>
+    <div class="inc"><img src="../img/journal-it-p4.jpg" alt="Pagina giorno di allenamento"><div><span class="tag">PDF DA STAMPARE + COMPILABILE</span><h3>Il diario del tennista in 2 minuti (11 pagine)</h3><p>Giorno di allenamento, giorno di partita, lo sguardo della settimana, tracker di 8 settimane del tuo errore, il mese a colpo d'occhio, lista del giorno di partita con riscaldamento di 8 minuti e 4 carte tra un punto e l'altro. In A4 e Letter, in versione da stampare e compilabile su telefono, tablet o computer.</p></div></div>
+    <div class="inc"><img src="../img/journal-it-card.jpg" alt="Carta Un errore alla volta"><div><span class="tag">12 CARTE · DA STAMPARE + COMPILABILI</span><h3>Le carte «Un errore alla volta»</h3><p>I 12 errori più comuni dei tennisti adulti, dal dritto in ritardo ai doppi falli sui punti importanti. Ogni carta: come lo riconosci, una frase da ricordare, un esercizio di 10 minuti, un punteggio da battere e le caselle per le tue sessioni.</p></div></div>
+    <div class="inc"><img src="../img/journal-it-p7.jpg" alt="Tracker partite"><div><span class="tag">FOGLI GOOGLE · FUNZIONA SUL TELEFONO</span><h3>Il Tracker partite</h3><p>Aggiungi una riga dopo ogni partita. Il riepilogo fa i conti da solo: partite, vittorie, percentuale, medie, le ultime 5 partite rispetto alla tua media («Meglio» o «Peggio») e il grafico del tuo errore, partita per partita. Serve un account Google gratuito.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Fa <span>per te?</span></h2>
+    <div class="who">
+      <div class="yes"><h3>Sì, se…</h3><ul class="v"><li>giochi a tennis da adulto, al circolo, in campionato o con gli amici</li><li>prendi lezioni ma la settimana dopo hai dimenticato i consigli</li><li>inizi le agende e le molli dopo pochi giorni</li><li>ti distrai facilmente, con o senza ADHD</li><li>vuoi la prova che stai migliorando</li></ul></div>
+      <div class="no"><h3>No, se…</h3><ul class="x"><li>vuoi un'agenda di 100 pagine per ogni parte della tua vita</li><li>cerchi un videocorso di tecnica</li><li>cerchi uno strumento medico o di terapia: questo è un diario di allenamento</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <div class="coach">
+      <img src="../img/coach.jpg" alt="Coach Giovy">
+      <div>
+        <h2>Fatto da un allenatore, <span>non da un negozio di modelli</span></h2>
+        <p>Sono Coach Giovy. Sono allenatore di tennis da 25 anni, in Italia e nel Sud-est asiatico, dai principianti ai giocatori di alto livello. Istruttore FITP (Federazione Italiana Tennis e Padel).</p>
+        <p>Il diario segue il mio modo di lavorare con i giocatori adulti: trovare l'errore che costa più punti, lavorarci e verificarlo nelle partite vere. Adesso puoi farlo da solo, due minuti alla volta.</p>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>25</b>anni da allenatore</div>
+      <div><b>3.288</b>recensioni lette per progettarlo</div>
+      <div><b>2</b>minuti al giorno</div>
+    </div>
+    <h3 style="margin-top:40px">Cosa dicono i giocatori che si allenano con Coach Giovy</h3>
+    <div class="grid2" style="margin-top:14px;align-items:start">
+      <figure class="testim"><video controls preload="none" playsinline poster="../img/poster-allievo.jpg" src="../video/recensione-allievo.mp4"></video><figcaption><b>Allievo del corso</b> · in inglese<br>«Prima di Tennis Power Formula ero incostante e non avevo un vero piano di allenamento. Dopo circa sei settimane sono diventato molto più costante e anche più forte mentalmente in campo.»</figcaption></figure>
+      <figure class="testim"><video controls preload="none" playsinline poster="../img/poster-inglese.jpg" src="../video/recensione-inglese.mp4"></video><figcaption><b>Allieva, livello intermedio</b> · in inglese<br>«Dopo sei-sette settimane con Coach Giovanni sono migliorata molto nei colpi da fondo, nel fisico e nel gioco: sono più costante. È davvero bravo.»</figcaption></figure>
+    </div>
+    <p class="small" style="margin-top:12px">Sono allievi del coaching di Coach Giovy, non recensioni del diario.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Domande</h2>
+    <details><summary>È un prodotto fisico?</summary><p>No. È un prodotto digitale. Ricevi i file PDF subito dopo il pagamento e il link per fare la tua copia del Tracker partite. Stampa tutte le pagine che ti servono per te.</p></details>
+    <details><summary>Devo avere l'ADHD per usarlo?</summary><p>No. È pensato per chiunque si distragga o molli le agende dopo pochi giorni: una pagina, pochi riquadri, niente date. È un diario di allenamento, non un prodotto medico o di terapia.</p></details>
+    <details><summary>Posso usarlo sul telefono?</summary><p>Sì. Il PDF compilabile funziona nelle app PDF gratuite su telefono e tablet, e il Tracker partite si apre nell'app gratuita Fogli Google.</p></details>
+    <details><summary>Che formato di foglio è?</summary><p>Ci sono sia A4 sia Letter. Va bene anche la stampa in bianco e nero.</p></details>
+    <details><summary>Sono principiante. È troppo avanzato?</summary><p>No. Il diario funziona a ogni livello. Se hai appena iniziato, scegli una carta facile come «Piedi fermi in risposta» o «Palle corte».</p></details>
+    <details><summary>Funziona per il doppio e il padel?</summary><p>Le pagine del diario e il Tracker partite funzionano anche per il doppio. Le carte sono scritte per il tennis, con una carta sulle posizioni nel doppio.</p></details>
+    <details><summary>E se non fa per me?</summary><p>Hai la garanzia soddisfatto o rimborsato di 14 giorni. Se il diario non fa per te, rispondi all'email di acquisto entro 14 giorni e ricevi il rimborso completo, senza domande.</p></details>
+    <details><summary>Quanto tempo prima di vedere un cambiamento?</summary><p>Il diario è costruito su cicli di 8 settimane. I progressi dipendono da quanto giochi e ti alleni: il tracker ti mostra, settimana per settimana, se la correzione sta funzionando.</p></details>
+  </div>
+</section>
+
+<section class="light final" id="buy">
+  <div class="wrap">
+    <h2>Inizia <span>la tua prima pagina oggi</span></h2>
+    <div class="box-offer">
+      <h3>Il pacchetto del diario del tennista in 2 minuti</h3>
+      <ul class="v">
+        <li>Il diario del tennista in 2 minuti: 11 pagine, da stampare + compilabile, A4 + Letter <b>(9,99 €)</b></li>
+        <li>Le 12 carte «Un errore alla volta», da stampare + compilabili <b>(6,99 €)</b></li>
+        <li>Il Tracker partite per Fogli Google <b>(6,99 €)</b></li>
+      </ul>
+      <p class="price"><s>23,97 €</s><b>19,99 €</b></p>
+      <a class="btn" href="https://buy.stripe.com/9B63cwffv6p0a853h29bO0m">Accedi subito</a>
+      <p class="small" style="margin-top:12px">Oppure compra un pezzo solo: <a href="https://buy.stripe.com/6oUbJ28R73cO0xvbNy9bO0j" style="color:var(--navy);font-weight:700">Diario 9,99 €</a> · <a href="https://buy.stripe.com/bJe28s8R700C0xv8Bm9bO0k" style="color:var(--navy);font-weight:700">Carte 6,99 €</a> · <a href="https://buy.stripe.com/dRm4gA3wNdRsgwt8Bm9bO0l" style="color:var(--navy);font-weight:700">Tracker 6,99 €</a></p>
+      <p class="small" style="margin-top:14px">Pagamento sicuro · Download immediato · Uso personale</p>
+      <p style="margin:18px 0 0;padding:14px;border:2px dashed var(--navy);border-radius:12px;font-size:16px"><b>Garanzia soddisfatto o rimborsato di 14 giorni.</b> Provalo per due settimane. Se non fa per te, rispondi all'email di acquisto e ricevi il rimborso completo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>© Coach Giovy · Tennis Power Academy · <a href="../termini.html#diario" style="color:#fff">Condizioni di vendita e garanzia</a> · <a href="../privacy.html" style="color:#fff">Privacy</a></footer>
+
+<div class="sticky"><span><s style="color:#ff4d4d">23,97 €</s> <b>19,99 €</b></span><a href="#buy">Voglio il pacchetto</a></div>
+</body>
+</html>
