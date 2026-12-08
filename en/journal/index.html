@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!-- LeaderAI · salchiarenza.ai -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2-Minute Tennis Journal · Coach Giovy</title>
+<meta name="description" content="A one-page-a-day tennis journal for adult players who get distracted easily. Big print, no dates, practice and match log, 12 One-Fix Cards and a Match Tracker for Google Sheets.">
+<style>
+:root{--navy:#050A30;--navy2:#0d1650;--yellow:#FFFF00;--soft:#FFFFB3;--white:#fff;--red:#ff4d4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:64px 0}
+.light{background:#fff;color:var(--navy)}
+.soft{background:var(--navy2)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 18px;font-weight:900;letter-spacing:-.5px}
+h1 span,h2 span{color:var(--yellow)}
+.light h2 span{background:var(--yellow);color:var(--navy);padding:0 6px}
+h2{font-size:clamp(28px,4.4vw,40px);line-height:1.12;margin:0 0 18px;font-weight:900}
+h3{font-size:22px;margin:0 0 6px}
+.sub{font-size:clamp(18px,2.4vw,22px);opacity:.92;max-width:720px}
+.kicker{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;font-size:14px;letter-spacing:.6px;padding:6px 14px;border-radius:30px;margin-bottom:18px}
+.hero{padding-top:44px;text-align:center}
+.hero .sub{margin:0 auto 22px}
+.hero img{width:100%;max-width:980px;border-radius:18px;margin:10px auto 0;display:block}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;font-size:21px;padding:18px 34px;border-radius:14px;text-decoration:none;box-shadow:0 8px 0 #b8b800;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 4px 0 #b8b800}
+.price{margin:18px 0 6px;font-size:16px}
+.price s{color:var(--red);font-size:22px;font-weight:700;margin-right:10px}
+.price b{font-size:40px;color:var(--yellow);font-weight:900;vertical-align:middle}
+.light .price b{color:var(--navy);background:var(--yellow);padding:0 8px;border-radius:8px}
+.small{font-size:14px;opacity:.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;color:var(--navy);border-radius:16px;padding:22px;border:3px solid var(--navy)}
+.soft .card{border-color:var(--yellow)}
+.card .n{display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--yellow);border:2px solid var(--navy);align-items:center;justify-content:center;font-weight:900;margin-bottom:10px}
+ul.x,ul.v{list-style:none;padding:0;margin:0}
+ul.x li,ul.v li{padding:8px 0 8px 38px;position:relative}
+ul.x li:before{content:"✕";position:absolute;left:4px;top:6px;color:var(--red);font-weight:900;font-size:20px}
+ul.v li:before{content:"✓";position:absolute;left:4px;top:5px;color:var(--navy);background:var(--yellow);border-radius:50%;width:26px;height:26px;text-align:center;font-weight:900;line-height:26px;font-size:16px}
+.soft ul.v li:before{border:2px solid var(--navy)}
+.quote{border-left:6px solid var(--yellow);padding:6px 0 6px 18px;margin:18px 0;font-size:17px}
+.inc{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;background:#fff;color:var(--navy);border-radius:16px;padding:18px;margin:16px 0}
+.inc img{width:100%;border-radius:8px;border:1px solid #ddd}
+.inc .tag{display:inline-block;background:var(--navy);color:var(--yellow);font-weight:800;font-size:13px;padding:3px 10px;border-radius:20px;margin-bottom:6px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.who > div{border-radius:16px;padding:22px}
+.yes{background:var(--yellow);color:var(--navy)}
+.no{background:#fff;color:var(--navy);border:3px solid #ccc}
+.coach{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center}
+.coach img{width:100%;border-radius:18px;border:4px solid var(--yellow)}
+.testim{margin:0;background:#fff;color:var(--navy);border-radius:16px;overflow:hidden}
+.testim video{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;background:#000;max-height:520px}
+.testim figcaption{padding:14px 16px;font-size:15.5px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;margin-top:26px}
+.facts div{background:var(--navy);color:#fff;border-radius:14px;padding:18px}
+.facts b{display:block;font-size:34px;color:var(--yellow);font-weight:900}
+details{background:#fff;color:var(--navy);border-radius:12px;margin:10px 0;padding:0 18px;border:2px solid var(--navy)}
+summary{cursor:pointer;font-weight:800;padding:16px 0;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;font-size:24px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 16px}
+.final{text-align:center}
+.box-offer{background:#fff;color:var(--navy);border-radius:22px;padding:30px;max-width:640px;margin:24px auto 0;border:4px solid var(--yellow)}
+.box-offer ul.v{text-align:left;margin:14px 0}
+footer{padding:30px 0 90px;font-size:14px;opacity:.75;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--navy);border-top:3px solid var(--yellow);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:9}
+.sticky b{color:var(--yellow);font-size:20px}
+.sticky a{background:var(--yellow);color:var(--navy);font-weight:900;text-decoration:none;padding:12px 18px;border-radius:10px;font-size:16px}
+@media (max-width:760px){
+  section{padding:46px 0}
+  .grid2,.grid3,.who,.coach,.facts{grid-template-columns:1fr}
+  .inc{grid-template-columns:1fr}
+  .inc img{max-width:260px;margin:0 auto}
+  .coach img{max-width:240px;margin:0 auto}
+  .btn{width:100%;text-align:center}
+  .sticky{display:flex}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO: headline, sub-headline, mockup, CTA -->
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">FOR ADULT TENNIS PLAYERS · ADHD-FRIENDLY DESIGN</span>
+    <h1>Finally, a tennis journal<br><span>you will actually keep.</span></h1>
+    <p class="sub">One page a day. Two minutes. Big print, no dates to fall behind on. Built by a coach for adult players who want to improve and get distracted easily.</p>
+    <a class="btn" href="#buy">Get the Journal Bundle</a>
+    <p class="price"><s>$23.97</s><b>$19.99</b></p>
+    <p class="small">Instant download · Print it or fill it on your phone · US Letter and A4 · 14-day money-back guarantee</p>
+    <img src="../../img/journal-mockup.jpg" alt="The 2-Minute Tennis Journal: cover, practice page, One-Fix Card and the Match Tracker on a phone">
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="light">
+  <div class="wrap grid2">
+    <div>
+      <h2>You bought a planner.<br><span>You used it for a week.</span></h2>
+      <p>It is not your fault. We read <b>3,288 customer reviews</b> of planners, workout trackers and sports journals. The same complaints came back again and again:</p>
+      <ul class="x">
+        <li><b>Too much.</b> Seventy pages, ten trackers, and you don't know where to start.</li>
+        <li><b>Hard to read.</b> Tiny print, pale colors, boxes too small to write in.</li>
+        <li><b>It doesn't work.</b> Broken links, apps that need setup, files that won't open.</li>
+        <li><b>Generic.</b> Made by someone who has never stood on a court.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="quote">So you play, you lose to the same player, and you make the <b>same mistake</b> you made last month. Nobody wrote it down. Nobody worked on it.</p>
+      <p>Most adult players don't lack talent. They lack <b>one clear thing to work on</b>, and a simple way to remember it after the lesson is over.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section>
+  <div class="wrap">
+    <h2>One fix. One page. <span>Two minutes.</span></h2>
+    <p class="sub">The 2-Minute Tennis Journal turns your practice and your matches into one simple loop.</p>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card"><span class="n">1</span><h3>Pick your ONE fix</h3><p>The mistake that costs you the most points. Just one, for 8 weeks. The One-Fix Cards help you choose it and give you the drill.</p></div>
+      <div class="card"><span class="n">2</span><h3>Fill one page</h3><p>After practice or a match: one focus, one score, one thing that worked, one thing that broke. Yellow boxes only. Two minutes.</p></div>
+      <div class="card"><span class="n">3</span><h3>Look back on Sunday</h3><p>Five lines a week and a tally on the 8-week tracker. Fewer marks in your matches means your fix is working.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="soft">
+  <div class="wrap grid2">
+    <div>
+      <h2>What changes when you <span>write it down</span></h2>
+      <ul class="v">
+        <li>You walk on court knowing <b>exactly what to work on</b>, not "everything".</li>
+        <li>You stop repeating the <b>same mistake</b> match after match, because you see it on paper.</li>
+        <li>You see <b>proof you are improving</b>: your scores and your match stats, week by week.</li>
+        <li>Missed a week? <b>Nothing breaks.</b> No dates, no guilt pages. Write today's date and go.</li>
+        <li>Easy on the eyes: <b>big print, big boxes</b>, fine in black and white.</li>
+        <li>Calmer on big points with the <b>between-points cards</b> in your bag.</li>
+      </ul>
+    </div>
+    <div><img src="../../img/journal-p5.jpg" alt="Match day page" style="width:100%;border-radius:12px;border:4px solid var(--yellow)"></div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="light" id="inside">
+  <div class="wrap">
+    <h2>What's <span>inside the bundle</span></h2>
+    <div class="inc"><img src="../../img/journal-p4.jpg" alt="Practice day page"><div><span class="tag">PRINTABLE + FILLABLE PDF</span><h3>The 2-Minute Tennis Journal (11 pages)</h3><p>Practice day, Match day, Weekly look-back, 8-week ONE-fix tracker, month at a glance, game-day checklist with an 8-minute warm-up, and 4 between-points cards. In US Letter and A4, as a print version and as a fillable version you can type into on phone, tablet or computer.</p></div></div>
+    <div class="inc"><img src="../../img/journal-card.jpg" alt="One-Fix Card"><div><span class="tag">12 CARDS · PRINTABLE + FILLABLE</span><h3>The One-Fix Cards</h3><p>The 12 most common mistakes of adult players, from a late forehand to double faults on big points. Each card: how you spot it, one cue to remember, one 10-minute drill, one score to beat, and boxes for your sessions.</p></div></div>
+    <div class="inc"><img src="../../img/journal-p7.jpg" alt="Match tracker"><div><span class="tag">GOOGLE SHEETS · WORKS ON YOUR PHONE</span><h3>The Match Tracker</h3><p>Add one row after each match. The dashboard does the math: matches, wins, win rate, averages, your last 5 matches against your average ("Better" or "Worse") and a chart of your ONE fix, match by match. Free Google account needed.</p></div></div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section>
+  <div class="wrap">
+    <h2>Is it <span>for you?</span></h2>
+    <div class="who">
+      <div class="yes"><h3>Yes, if you…</h3><ul class="v"><li>play club, league or social tennis as an adult</li><li>take lessons but forget the advice by next week</li><li>start planners and drop them after a few days</li><li>get distracted easily, with or without ADHD</li><li>want proof you are getting better</li></ul></div>
+      <div class="no"><h3>Not for you if you…</h3><ul class="x"><li>want a 100-page planner for every part of your life</li><li>want a video course on technique</li><li>are looking for a medical or therapy tool: this is a training journal</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="light">
+  <div class="wrap">
+    <div class="coach">
+      <img src="../../img/coach.jpg" alt="Coach Giovy">
+      <div>
+        <h2>Made by a coach, <span>not a template shop</span></h2>
+        <p>I'm Coach Giovy. I have been a tennis coach for 25 years, in Italy and Southeast Asia, from beginners to high-level players. Italian Tennis and Padel Federation (FITP) instructor.</p>
+        <p>The journal follows the way I work with adult players: find the one mistake that costs the most points, work on it, and check it in real matches. Now you can do it on your own, two minutes at a time.</p>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>25</b>years as a coach</div>
+      <div><b>3,288</b>reviews read to design it</div>
+      <div><b>2</b>minutes a day</div>
+    </div>
+    <h3 style="margin-top:40px">What players say about training with Coach Giovy</h3>
+    <div class="grid2" style="margin-top:14px;align-items:start">
+      <figure class="testim"><video controls preload="none" playsinline poster="../../img/poster-allievo.jpg" src="../../video/recensione-allievo.mp4"></video><figcaption><b>Course student</b><br>«Before Tennis Power Formula I was inconsistent and had no real training plan. After about six weeks I became much more consistent and mentally stronger on court.»</figcaption></figure>
+      <figure class="testim"><video controls preload="none" playsinline poster="../../img/poster-inglese.jpg" src="../../video/recensione-inglese.mp4"></video><figcaption><b>Student, intermediate level</b><br>«After six or seven weeks with Coach Giovanni I improved a lot in my groundstrokes, my fitness and my game: I'm more consistent.»</figcaption></figure>
+    </div>
+    <p class="small" style="margin-top:12px">These are students of Coach Giovy's coaching, not reviews of the journal.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is this a physical product?</summary><p>No. It is a digital download. You get the PDF files right after payment and the link to make your own copy of the Match Tracker. Print as many pages as you need for yourself.</p></details>
+    <details><summary>Do I need to have ADHD to use it?</summary><p>No. It is designed for anyone who gets distracted or drops planners after a few days: one page, few boxes, no dates. It is a training journal, not a medical or therapy product.</p></details>
+    <details><summary>Can I use it on my phone?</summary><p>Yes. The fillable PDF works in free PDF apps on phone and tablet, and the Match Tracker opens in the free Google Sheets app.</p></details>
+    <details><summary>What paper size is it?</summary><p>Both US Letter and A4 are included. Black and white printing is fine.</p></details>
+    <details><summary>I'm a beginner. Is it too advanced?</summary><p>No. The journal works at any level. If you are just starting, pick an easy card like "Flat feet on the return" or "Balls landing short".</p></details>
+    <details><summary>Does it work for doubles and pickleball?</summary><p>The journal pages and the Match Tracker work for doubles. The One-Fix Cards are written for tennis, with one card on doubles positioning.</p></details>
+    <details><summary>What if it's not for me?</summary><p>You have a 14-day money-back guarantee. If the journal is not right for you, reply to your purchase email within 14 days and you get a full refund. No questions asked.</p></details>
+    <details><summary>How long until I see a change?</summary><p>The journal is built on 8-week cycles. Your progress depends on how often you play and practice: the tracker shows you, week by week, whether your fix is working.</p></details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="light final" id="buy">
+  <div class="wrap">
+    <h2>Start your <span>first page today</span></h2>
+    <div class="box-offer">
+      <h3>The 2-Minute Tennis Journal Bundle</h3>
+      <ul class="v">
+        <li>The 2-Minute Tennis Journal: 11 pages, printable + fillable, Letter + A4 <b>($9.99)</b></li>
+        <li>The 12 One-Fix Cards, printable + fillable <b>($6.99)</b></li>
+        <li>The Match Tracker for Google Sheets <b>($6.99)</b></li>
+      </ul>
+      <p class="price"><s>$23.97</s><b>$19.99</b></p>
+      <a class="btn" href="https://buy.stripe.com/7sY6oI0kB9Bc3JH8Bm9bO0i">Get instant access</a>
+      <p class="small" style="margin-top:12px">Or buy one piece: <a href="https://buy.stripe.com/cNi28s4ARdRs0xv18U9bO0f" style="color:var(--navy);font-weight:700">Journal $9.99</a> · <a href="https://buy.stripe.com/7sYbJ27N314Gdkh3h29bO0g" style="color:var(--navy);font-weight:700">Cards $6.99</a> · <a href="https://buy.stripe.com/5kQaEYffv6p0fspg3O9bO0h" style="color:var(--navy);font-weight:700">Tracker $6.99</a></p>
+      <p class="small" style="margin-top:14px">Secure payment · Instant download · Personal use</p>
+      <p style="margin:18px 0 0;padding:14px;border:2px dashed var(--navy);border-radius:12px;font-size:16px"><b>14-day money-back guarantee.</b> Try it for two weeks. If it is not for you, reply to your purchase email and get a full refund.</p>
+    </div>
+  </div>
+</section>
+
+<footer>© Coach Giovy · Tennis Power Academy · <a href="../../termini.html#journal-en" style="color:#fff">Terms of sale and guarantee</a> · <a href="../../privacy.html" style="color:#fff">Privacy</a></footer>
+
+<div class="sticky"><span><s style="color:#ff4d4d">$23.97</s> <b>$19.99</b></span><a href="#buy">Get the bundle</a></div>
+</body>
+</html>
