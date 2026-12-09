@@ -30,6 +30,12 @@
       window.fbq('track', 'Lead');
       history.replaceState(null, '', location.pathname);  // un ricaricamento non conta due volte
     }
+    // Pagine di vendita (09/12/2026, diario): il clic verso il pagamento Stripe conta come «InitiateCheckout»,
+    // il segnale piu' vicino all'acquisto che il pixel puo' vedere (il pagamento avviene su Stripe).
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+      if (a && window.fbq) window.fbq('track', 'InitiateCheckout');
+    }, true);
   }
 
   // Revoca: si tolgono i cookie del pixel e si ricarica senza tracciamento.
@@ -63,7 +69,7 @@
       '<b>Cookie su questa pagina</b>' +
       '<p>Uso solo i cookie tecnici necessari. Con il tuo consenso attivo anche il pixel di Meta, che misura le visite arrivate ' +
       'dalle inserzioni su Facebook e Instagram e serve a mostrarle alle persone giuste. Puoi cambiare idea quando vuoi dal link ' +
-      '«Preferenze cookie» in fondo alla pagina. <a href="privacy.html#cookie">Dettagli</a></p>' +
+      '«Preferenze cookie» in fondo alla pagina. <a href="/privacy.html#cookie">Dettagli</a></p>' +
       '<div class="bt"><button class="no" type="button">Rifiuta</button><button class="si" type="button">Accetta</button></div>';
     document.body.appendChild(box);
     function chiudi(scelta) {
