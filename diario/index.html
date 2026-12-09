@@ -22,6 +22,8 @@ h3{font-size:22px;margin:0 0 6px}
 .sub{font-size:clamp(18px,2.4vw,22px);opacity:.92;max-width:720px}
 .kicker{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;font-size:14px;letter-spacing:.6px;padding:6px 14px;border-radius:30px;margin-bottom:18px}
 .hero{padding-top:44px;text-align:center}
+.vsl{max-width:860px;margin:18px auto 22px;border-radius:16px;overflow:hidden;border:3px solid #FFFF00;box-shadow:0 24px 60px rgba(0,0,0,.35);background:#000}
+.vsl video{display:block;width:100%;aspect-ratio:16/9}
 .hero .sub{margin:0 auto 22px}
 .hero img{width:100%;max-width:980px;border-radius:18px;margin:10px auto 0;display:block}
 .btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;font-size:21px;padding:18px 34px;border-radius:14px;text-decoration:none;box-shadow:0 8px 0 #b8b800;transition:transform .1s}
@@ -87,6 +89,7 @@ footer{padding:30px 0 90px;font-size:14px;opacity:.75;text-align:center}
   <div class="wrap">
     <span class="kicker">PER TENNISTI ADULTI · PENSATO ANCHE PER CHI HA L'ADHD</span>
     <h1>Finalmente un diario di tennis<br><span>che riesci a tenere davvero.</span></h1>
+    <div class="vsl"><video controls preload="metadata" playsinline poster="../img/poster-vsl-diario.jpg" src="../video/vsl-diario.mp4"></video></div>
     <p class="sub">Una pagina al giorno. Due minuti. Caratteri grandi, nessuna data da rincorrere. Fatto da un allenatore per tennisti adulti che vogliono migliorare e si distraggono facilmente.</p>
     <a class="btn" href="#buy">Voglio il pacchetto completo</a>
     <p class="price"><s>23,97 €</s><b>19,99 €</b></p>
@@ -219,8 +222,9 @@ footer{padding:30px 0 90px;font-size:14px;opacity:.75;text-align:center}
   </div>
 </section>
 
-<footer>© Coach Giovy · Tennis Power Academy · <a href="../termini.html#diario" style="color:#fff">Condizioni di vendita e garanzia</a> · <a href="../privacy.html" style="color:#fff">Privacy</a></footer>
+<footer>© Coach Giovy · Tennis Power Academy · <a href="../termini.html#diario" style="color:#fff">Condizioni di vendita e garanzia</a> · <a href="../privacy.html" style="color:#fff">Privacy</a> · <a href="#" data-cookie style="color:#fff">Preferenze cookie</a></footer>
 
 <div class="sticky"><span><s style="color:#ff4d4d">23,97 €</s> <b>19,99 €</b></span><a href="#buy">Voglio il pacchetto</a></div>
+<script src="../consenso.js"></script>
 </body>
 </html>
