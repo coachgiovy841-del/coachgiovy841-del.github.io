@@ -678,7 +678,7 @@ footer a{color:var(--bianco)}
       <details><summary>Quanto dura il video?</summary><p>Circa 12 minuti. Lo guardi subito nella pagina successiva e ti arriva anche via email.</p></details>
       <details><summary>Funziona anche al mio livello?</summary><p>Il video è pensato per adulti che giocano al circolo: chi fa tornei e campionati e chi gioca per passione con gli amici.</p></details>
       <details><summary>Devo comprare qualcosa?</summary><p>No. Il video è gratuito e non comporta alcun obbligo di acquisto. Sotto il video trovi anche le mie guide, se vuoi andare avanti da solo.</p></details>
-      <details><summary>Devo fare una videochiamata?</summary><p>No. Guardi il video e decidi tu. Se hai una domanda scrivimi su WhatsApp al 351 794 0376: ti rispondo io.</p></details>
+      <details><summary>Devo fare una videochiamata?</summary><p>No. Guardi il video e decidi tu. Se hai una domanda <a href="https://wa.me/393517940376">scrivimi su WhatsApp</a>: ti rispondo io.</p></details>
       <details><summary>Posso rivedere il video?</summary><p>Sì. Ti mando il link via email, così lo riapri quando vuoi.</p></details>
       <details><summary>Come funziona la videoanalisi gratuita?</summary><p>Dopo l’iscrizione mi mandi su WhatsApp 20-30 secondi del colpo che ti fa perdere più punti. Ti rispondo io con un vocale: una cosa che vedo, perché succede e un esercizio. Ne faccio al massimo 3 al giorno, in ordine di arrivo.</p></details>
       <details><summary>Che fine fa il mio video?</summary><p>Resta privato: lo uso solo per la tua videoanalisi e non lo pubblico senza il tuo permesso scritto.</p></details>
@@ -806,7 +806,7 @@ document.querySelectorAll('[data-modulo]').forEach(function (modulo) {
   var errore = modulo.querySelector('.errore');
   var b = modulo.querySelector('button[type=submit]');
   var testoPulsante = b.innerHTML;
-  function mostra(t) { errore.textContent = t; }
+  function mostra(t) { errore.textContent = t; if (/WhatsApp/.test(t)) { var a = document.createElement('a'); a.href = 'https://wa.me/393517940376?text=TENNIS'; a.textContent = ' Apri WhatsApp'; errore.appendChild(a); } }
   modulo.addEventListener('submit', function (e) {
     e.preventDefault();
     errore.textContent = '';
@@ -816,7 +816,7 @@ document.querySelectorAll('[data-modulo]').forEach(function (modulo) {
     var dubbio = controllaDati(nome, email, tel);
     if (dubbio) return mostra(dubbio);
     if (!modulo.privacy.checked) return mostra('Per ricevere il video spunta la presa visione dell’informativa privacy.');
-    if (!APP_WEB) return mostra('Modulo non ancora collegato. Scrivimi TENNIS su WhatsApp: +39 351 794 0376.');
+    if (!APP_WEB) return mostra('Modulo non ancora collegato. Scrivimi TENNIS su WhatsApp.');
     b.disabled = true; b.textContent = 'Un attimo…';
     fetch(APP_WEB, {method: 'POST', body: JSON.stringify({
       nome: nome, email: email, telefono: tel,
@@ -827,7 +827,7 @@ document.querySelectorAll('[data-modulo]').forEach(function (modulo) {
       location.href = 'video.html?iscritto=1';
     }).catch(function () {
       b.disabled = false; b.innerHTML = testoPulsante;
-      mostra('Qualcosa non ha funzionato. Riprova tra un minuto o scrivimi TENNIS su WhatsApp: +39 351 794 0376.');
+      mostra('Qualcosa non ha funzionato. Riprova tra un minuto o scrivimi TENNIS su WhatsApp.');
     });
   });
 });

@@ -250,7 +250,7 @@ var modulo = scheda.querySelector('[data-modulo]');
 var errore = modulo.querySelector('.errore');
 var b = modulo.querySelector('button[type=submit]');
 var testoPulsante = b.innerHTML;
-function mostra(t) { errore.textContent = t; }
+function mostra(t) { errore.textContent = t; if (/WhatsApp/.test(t)) { var a = document.createElement('a'); a.href = 'https://wa.me/393517940376?text=COLPO'; a.textContent = ' Apri WhatsApp'; errore.appendChild(a); } }
 function apriPassoWhatsApp(nome) {
   var testo = 'COLPO - Ciao Coach, sono ' + nome + '. Ti mando 20-30 secondi del mio colpo per la videoanalisi: ';
   scheda.querySelector('[data-wa]').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(testo);
@@ -280,7 +280,7 @@ modulo.addEventListener('submit', function (e) {
     apriPassoWhatsApp(nome);
   }).catch(function () {
     b.disabled = false; b.innerHTML = testoPulsante;
-    mostra('Qualcosa non ha funzionato. Riprova tra un minuto o scrivimi COLPO su WhatsApp: +39 351 794 0376.');
+    mostra('Qualcosa non ha funzionato. Riprova tra un minuto o scrivimi COLPO su WhatsApp.');
   });
 });
 // Filtro dei dati finti o incompleti (06/11/2026). Stesse regole in funnel-vsl.gs e iscrizione.html.
