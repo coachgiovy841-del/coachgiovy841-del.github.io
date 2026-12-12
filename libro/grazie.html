@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il tuo libro – Coach Giovy</title>
+<meta name="description" content="Il blocco in partita: scarica il tuo libro.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../funnel.css?v=20261113">
+</head>
+<body>
+<!-- Pagina dopo l'acquisto del libro «Il blocco in partita» IT (negozio ebook, ok del titolare 12/12/2026 «Sì, procedi»).
+     Stripe rimanda qui con ?session_id={CHECKOUT_SESSION_ID}. Passo dopo = video gratuito del coaching (book funnel di Mick). -->
+<header class="top"><div class="wrap"><span class="brand"><img src="../img/logo.png" alt="">Coach Giovy</span></div></header>
+
+<main>
+<section>
+  <div class="wrap stretto">
+    <div class="spunta" aria-hidden="true">✓</div>
+    <h1>Il tuo libro <span class="giallo">è tuo.</span></h1>
+    <p>Grazie per la fiducia. Qui sotto trovi il link per scaricare «Il blocco in partita» in PDF: salvalo, ti serve per riscaricarlo quando vuoi.</p>
+    <!-- Il link compare solo a chi arriva da Stripe (indirizzo con session_id=cs_...). -->
+    <div class="cta" id="scarica" hidden>
+      <a class="btn" href="https://drive.google.com/file/d/1T5YDYQv8Ys5SOfKU6_swRdBW09fabycU/view" target="_blank" rel="noopener">Scarica il libro (PDF)</a>
+    </div>
+    <p class="avviso">Tra pochi minuti ti arriva anche un'email con lo stesso link. Se hai aggiunto le due guide, Playbook e Fisico da Match, le trovi nella stessa email. Se non la vedi, guarda in Spam o Promozioni, oppure scrivimi a <a href="mailto:coachgiovy841@gmail.com">coachgiovy841@gmail.com</a>.</p>
+    <h2 style="margin-top:28px">Da dove partire</h2>
+    <ol class="passi">
+      <li>Leggi il primo capitolo stasera: bastano venti minuti.</li>
+      <li>Pensa all'ultima partita che hai perso e al punto in cui è cambiato il tuo gioco.</li>
+      <li>Tieni il libro sul telefono: lo riapri prima della prossima partita.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap stretto">
+    <span class="passo">Il passo dopo, se vuoi</span>
+    <h2>Trova il tuo Blocco Madre: <span class="giallo">il video gratuito.</span></h2>
+    <p>Il libro ti spiega perché in partita ti blocchi. Nel video di 12 minuti ti faccio vedere come trovare l'errore che comanda tutti gli altri, nel tuo gioco. Alla fine, se vuoi, puoi prenotare un'analisi gratuita di 30 minuti con me.</p>
+    <div class="cta"><a class="btn" href="../iscrizione.html?utm_source=libro&amp;utm_campaign=grazie-libro">Guarda il video gratuito</a>
+    <p class="nota">Gratis · 12 minuti · lo guardi dal telefono</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Il libro è un contenuto digitale: valgono le <a href="../termini.html">condizioni di vendita</a>.</p>
+    <p>© 2026 Giovanni Leto · Coach Giovy · <a href="mailto:coachgiovy841@gmail.com">coachgiovy841@gmail.com</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../termini.html">Termini e Condizioni</a> · <a href="../recesso.html">Recedere dal contratto qui</a> · <a href="#" data-cookie>Preferenze cookie</a></p>
+  </div>
+</footer>
+<script src="../consenso.js"></script>
+<script>
+// Arrivo da Stripe: mostra il download e manda a Meta l'evento Purchase (27 EUR, prezzo del libro) una sola volta,
+// e solo se la persona ha accettato i cookie (il pixel lo accende consenso.js). Stesso schema di grazie-guide.html.
+(function () {
+  var q = new URLSearchParams(location.search), CH = 'cg-acquisto-libro';
+  var sessione = q.get('session_id') || '';
+  try {
+    if (/^cs_(live|test)_\w+$/.test(sessione)) sessionStorage.setItem(CH, sessione);
+    sessione = sessionStorage.getItem(CH) || '';
+  } catch (e) { if (!/^cs_(live|test)_\w+$/.test(sessione)) sessione = ''; }
+  if (!sessione) return;
+  document.getElementById('scarica').hidden = false;
+  if (q.has('session_id')) history.replaceState(null, '', location.pathname);
+  function conta() {
+    try { if (!window.fbq || sessionStorage.getItem(CH + '-contato')) return; sessionStorage.setItem(CH + '-contato', '1'); } catch (e) { return; }
+    window.fbq('track', 'Purchase', {value: 27, currency: 'EUR', content_name: 'Il blocco in partita'}, {eventID: sessione});
+  }
+  conta();
+  document.addEventListener('click', function () { setTimeout(conta, 0); });  // consenso dato dal banner
+})();
+</script>
+</body>
+</html>
