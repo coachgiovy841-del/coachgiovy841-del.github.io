@@ -269,6 +269,11 @@ modulo.addEventListener('submit', function (e) {
   if (!tel) return mostra('Scrivi il tuo numero WhatsApp: ti rispondo lì con il vocale.');
   var dubbio = controllaDati(nome, email, tel);
   if (dubbio) return mostra(dubbio);
+  // Cellulare italiano di 9 cifre: si avvisa una volta, alla seconda pressione si va avanti (17/12/2026).
+  if (cellulareCorto(tel) && modulo.dataset.avvisato !== tel) {
+    modulo.dataset.avvisato = tel;
+    return mostra('Il numero ha 9 cifre: i cellulari italiani di solito ne hanno 10. Controllalo; se è giusto, premi di nuovo il pulsante.');
+  }
   if (!modulo.privacy.checked) return mostra('Spunta la presa visione dell’informativa privacy.');
   b.disabled = true; b.textContent = 'Un attimo…';
   fetch(APP_WEB, {method: 'POST', body: JSON.stringify({
@@ -292,7 +297,27 @@ var REFUSI = {'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gm
   'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.it': 'gmail.com', 'gmail.cm': 'gmail.com',
   'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotmal.it': 'hotmail.it', 'yaho.it': 'yahoo.it',
   'yahoo.con': 'yahoo.com', 'libero.com': 'libero.it', 'libreo.it': 'libero.it', 'outlok.it': 'outlook.it',
-  'outlook.con': 'outlook.com', 'icloud.con': 'icloud.com', 'virgilio.com': 'virgilio.it', 'tiscali.com': 'tiscali.it'};
+  'outlook.con': 'outlook.com', 'icloud.con': 'icloud.com', 'virgilio.com': 'virgilio.it', 'tiscali.com': 'tiscali.it',
+  'gmaill.com': 'gmail.com', 'gmali.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmsil.com': 'gmail.com',
+  'gmail.vom': 'gmail.com', 'hotmai.it': 'hotmail.it', 'hotmial.it': 'hotmail.it', 'liber.it': 'libero.it',
+  'yahooo.it': 'yahoo.it', 'outloo.it': 'outlook.it', 'iclod.com': 'icloud.com'};
+// Refuso nella parte finale dei servizi piu' usati (caso del 16/12: «gmail.comp» non era in lista).
+var GIUSTI = {gmail: ['gmail.com'], googlemail: ['googlemail.com'], libero: ['libero.it'], icloud: ['icloud.com'],
+  virgilio: ['virgilio.it'], tiscali: ['tiscali.it'], alice: ['alice.it'], fastwebnet: ['fastwebnet.it'],
+  hotmail: ['hotmail.it', 'hotmail.com'], yahoo: ['yahoo.it', 'yahoo.com'], outlook: ['outlook.it', 'outlook.com'],
+  live: ['live.it', 'live.com']};
+function dominioGiusto(d) {
+  if (REFUSI[d]) return REFUSI[d];
+  var m = d.match(/^([a-z]+)\.(.+)$/);
+  if (!m || !GIUSTI[m[1]] || GIUSTI[m[1]].indexOf(d) >= 0) return '';
+  // Hotmail, Yahoo, Outlook e Live esistono anche con altri paesi (yahoo.fr, hotmail.co.uk).
+  if (/^(hotmail|yahoo|outlook|live)$/.test(m[1]) && /^(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(m[2]) && m[2] !== 'co') return '';
+  return GIUSTI[m[1]][0];
+}
+function cellulareCorto(tel) {
+  var n = tel.replace(/[^0-9]/g, '').replace(/^(0039|39)(?=3\d{8,9}$)/, '');
+  return /^3\d{8}$/.test(n);
+}
 function telefonoFinto(tel) {
   var c = tel.replace(/[^0-9+]/g, '');
   if (!/^\+?[0-9]+$/.test(c)) return true;
@@ -316,7 +341,8 @@ function controllaDati(nome, email, tel) {
   if (lettere.length < 2 || /[0-9@]/.test(nome) || FINTI.indexOf(nome.toLowerCase()) >= 0) return 'Scrivi il tuo nome vero.';
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return 'Scrivi un indirizzo email valido.';
   var parti = email.toLowerCase().split('@');
-  if (REFUSI[parti[1]]) return 'Controlla l’email: forse intendevi ' + parti[0] + '@' + REFUSI[parti[1]] + '?';
+  var giusto = dominioGiusto(parti[1]);
+  if (giusto) return 'Controlla l’email: forse intendevi ' + parti[0] + '@' + giusto + '?';
   if (USA_E_GETTA.indexOf(parti[1]) >= 0) return 'Usa un’email che controlli davvero: ti arriva lì il video.';
   if (FINTI.indexOf(parti[0]) >= 0) return 'Scrivi un indirizzo email valido.';
   if (tel && telefonoFinto(tel)) return 'Controlla il numero: sembra incompleto o non valido. Scrivilo con il prefisso, es. +39 333 1234567.';
